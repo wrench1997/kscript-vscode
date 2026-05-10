@@ -1,0 +1,136 @@
+{
+  "scopeName": "source.ks",
+  "name": "Kscript",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#namespaces" },
+    { "include": "#builtin-functions" },
+    { "include": "#operators" },
+    { "include": "#variables" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.ks",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ks",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.ks",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.ks",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.ks",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.lifecycle.ks",
+          "match": "\\b(Main|OnUpdate|OnEvent)\\b"
+        },
+        {
+          "name": "keyword.control.ks",
+          "match": "\\b(if|else|for|in)\\b"
+        },
+        {
+          "name": "storage.type.ks",
+          "match": "\\b(Var)\\b"
+        },
+        {
+          "name": "constant.language.ks",
+          "match": "\\b(true|false|null)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.class.ks",
+          "match": "\\b(Vec3|Vec4|Array|Table|Entity|Object|Vertex|Edge|Face)\\b"
+        }
+      ]
+    },
+    "namespaces": {
+      "patterns": [
+        {
+          "name": "variable.other.object.ks",
+          "match": "\\b(Selection|Mesh|Preview|Tool|Editor|Math|Engine|Time)\\b"
+        }
+      ]
+    },
+    "builtin-functions": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.ks",
+          "match": "\\b(Wait|EmitEvent|Log|Move|Rotate|KeyDown|TableCreate|Min|Max|Clamp|Abs|Sign|Sqrt|Pow|Floor|Sin|Cos|Lerp)\\b"
+        },
+        {
+          "name": "entity.name.function.ks",
+          "match": "\\b([a-zA-Z_]\\w*)\\s*(?=\\()"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.ks",
+          "match": "(==|&&|\\|\\||<=|>=|<|>|\\+|-|\\*|/|=)"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.property.ks",
+          "match": "\\.([a-zA-Z_]\\w*)",
+          "captures": {
+            "1": { "name": "variable.other.property.ks" }
+          }
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.block.ks",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.section.array.ks",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.separator.ks",
+          "match": "[,;]"
+        }
+      ]
+    }
+  }
+}
